@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReplyDesk · Support assistant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i>✦</i>ReplyDesk</strong
+        ><span class="local">● Offline model</span
+        ><button id="settings">Edit FAQs</button>
+      </nav>
+    </header>
+    <main>
+      <div class="flex">
+        <h1>Support inbox</h1>
+        <button class="primary" id="add">＋ New message</button>
+      </div>
+      <div class="grid">
+        <section>
+          <div id="filters"></div>
+          <div id="inbox"></div>
+        </section>
+        <section id="work">
+          <div class="flex">
+            <h2 id="sender"></h2>
+            <span id="category"></span>
+          </div>
+          <blockquote dir="auto" id="question"></blockquote>
+          <div class="panel">
+            <div class="flex"><b id="reason"></b><span id="score"></span></div>
+            <div id="meter"><div></div></div>
+            <div id="source"></div>
+          </div>
+          <div class="flex">
+            <h2>Reply draft</h2>
+            <select id="language" aria-label="Reply language"></select>
+          </div>
+          <textarea
+            id="draft"
+            rows="5"
+            dir="auto"
+            aria-label="Response"
+            placeholder="Review the request and write a personal reply."
+          ></textarea>
+          <div class="flex">
+            <button id="copy">Copy reply</button
+            ><button id="resolve" class="primary">Mark reviewed ✓</button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        Demo store · Messages stay in this tab. Nothing is sent. Similarity
+        measures word overlap, not answer accuracy.
+      </footer>
+    </main>
+    <dialog>
+      <form id="editor">
+        <div class="flex">
+          <h2 id="title"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="error"></p>
+        <button class="primary" id="submit"></button>
+      </form>
+    </dialog>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

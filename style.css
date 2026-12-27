@@ -1,0 +1,298 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 15px/1.55 system-ui;
+  background: #f3f5fa;
+  color: #1e2643;
+}
+nav,
+main {
+  width: min(1140px, 93%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #e0e4ef;
+}
+nav,
+.flex,
+strong,
+.person,
+#filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  height: 78px;
+}
+strong {
+  margin-right: auto;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+i,
+.avatar {
+  font-style: normal;
+  border-radius: 12px;
+  background: #5745de;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+}
+.local {
+  color: #1c765c;
+  font-size: 13px;
+  margin-right: 10px;
+}
+button,
+textarea,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #dce0ee;
+  background: white;
+  border-radius: 10px;
+  padding: 10px 15px;
+}
+button,
+select {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+button:hover {
+  border-color: #6251db;
+  color: #5745de;
+}
+.primary {
+  background: #5745de;
+  color: white;
+  border-color: transparent;
+}
+.primary:hover {
+  background: #4635c4;
+  color: white;
+}
+main {
+  padding: 38px 0;
+}
+.flex {
+  justify-content: space-between;
+}
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: -1.4px;
+}
+h2 {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 24px;
+  margin-top: 25px;
+  align-items: start;
+}
+section {
+  border: 1px solid #e1e4ee;
+  box-shadow: 0 4px 16px #1d356006;
+  background: white;
+  border-radius: 19px;
+  min-width: 0;
+  overflow: hidden;
+}
+#filters {
+  padding: 18px;
+  gap: 5px;
+}
+#filters button {
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 0;
+  color: #626b84;
+}
+#filters .active {
+  background: #eae7ff;
+  color: #4531c4;
+}
+#inbox button {
+  border: 0;
+  border-top: 1px solid #eceef4;
+  width: 100%;
+  text-align: left;
+  border-radius: 0;
+  padding: 19px;
+}
+#inbox .selected {
+  background: #f1f0ff;
+  box-shadow: inset 4px 0 #5745de;
+}
+.avatar {
+  background: #d9ecff;
+  color: #244f80;
+  border-radius: 50%;
+  flex: none;
+}
+button:nth-child(2n) .avatar {
+  background: #ffe4d9;
+  color: #994426;
+}
+button:nth-child(3n) .avatar {
+  background: #d4f3e8;
+  color: #21594b;
+}
+.person b {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tag {
+  font-size: 12px;
+  border-radius: 20px;
+  padding: 4px 10px;
+  background: #ddf6eb;
+  color: #16614b;
+  font-weight: 650;
+}
+.review {
+  background: #ffeed2;
+  color: #88470c;
+}
+.done {
+  background: #e6e8f2;
+  color: #59617a;
+}
+.preview {
+  margin: 6px 0 0 50px;
+  font-weight: 400;
+  color: #5b6279;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#work {
+  padding: 30px;
+}
+blockquote {
+  margin: 18px 0;
+  background: #f5f6fa;
+  border-radius: 0 14px 14px;
+  padding: 19px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.panel {
+  border: 1px solid #dfdcff;
+  border-radius: 14px;
+  background: #f9f8ff;
+  padding: 18px;
+  margin-bottom: 24px;
+  color: #5143ad;
+  font-size: 14px;
+}
+#meter {
+  background: #e5e3fa;
+  height: 6px;
+  border-radius: 5px;
+  margin: 14px 0;
+}
+#meter div {
+  background: #7966ec;
+  border-radius: 5px;
+  height: 100%;
+}
+#source,
+footer {
+  font-size: 13px;
+  color: #5f6581;
+}
+textarea,
+input {
+  display: block;
+  width: 100%;
+  margin: 12px 0 20px;
+}
+textarea:focus,
+input:focus {
+  outline: 2px solid #7664ee;
+}
+footer {
+  margin-top: 22px;
+}
+dialog {
+  width: min(470px, 94%);
+  padding: 24px;
+  color: inherit;
+  border: 0;
+  border-radius: 18px;
+}
+dialog::backdrop {
+  background: #21234380;
+}
+label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+}
+#error {
+  color: #a73b17;
+}
+@media (max-width: 940px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  #inbox {
+    max-height: 240px;
+    overflow: auto;
+  }
+  main {
+    max-width: 640px;
+  }
+}
+@media (max-width: 560px) {
+  .local {
+    display: none;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  main {
+    padding: 20px 0;
+  }
+  button,
+  select {
+    padding: 9px;
+    font-size: 13px;
+  }
+  #work,
+  #inbox button {
+    padding: 14px;
+  }
+  #filters {
+    padding: 10px;
+  }
+  #filters button {
+    padding: 7px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .flex {
+    gap: 6px;
+  }
+}
