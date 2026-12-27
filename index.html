@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LeadFlow | Agency inbox</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5f1;
+      color: #192438;
+      font: 16px/1.5 system-ui;
+    }
+    main,
+    nav {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+    header {
+      background: #14223a;
+      color: white;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    nav {
+      height: 82px;
+      font-weight: 700;
+      font-size: 23px;
+      letter-spacing: -1px;
+    }
+    i {
+      color: #b1f2ca;
+      font-style: normal;
+    }
+    small,
+    .tag {
+      font: 600 12px monospace;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      letter-spacing: -2px;
+      margin: 44px 0 0;
+    }
+    p {
+      color: #56647b;
+      margin: 4px 0 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 24px;
+      align-items: start;
+    }
+    section,
+    form {
+      padding: 26px;
+      border-radius: 18px;
+      background: white;
+      border: 1px solid #e4e2dc;
+      min-width: 0;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 0 0 14px;
+      letter-spacing: -0.6px;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    input,
+    select,
+    button {
+      display: block;
+      font: inherit;
+      padding: 12px;
+      border-radius: 8px;
+      width: 100%;
+      border: 1px solid #ccd1d7;
+      background: white;
+      color: inherit;
+      margin: 6px 0 18px;
+    }
+    button {
+      border: none;
+      background: #194ddc;
+      color: white;
+      font-weight: 650;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+    button:hover {
+      filter: brightness(0.92);
+    }
+    article {
+      padding: 20px 0;
+      border-top: 1px solid #e4e6ec;
+      overflow-wrap: anywhere;
+    }
+    article button {
+      background: #edf2ff;
+      color: #2146ae;
+      width: auto;
+      font-size: 13px;
+    }
+    .tag {
+      background: #def6e8;
+      padding: 7px 10px;
+      border-radius: 6px;
+    }
+    .Due {
+      background: #ffedc2;
+      color: #723e00;
+    }
+    .Waiting {
+      background: #e3ecff;
+      color: #22429c;
+    }
+    blockquote {
+      margin: 16px 0 8px;
+      background: #f6f7fa;
+      padding: 16px;
+      border-left: 3px solid #194ddc;
+      font-size: 15px;
+    }
+    details,
+    output {
+      font-size: 14px;
+      color: #415069;
+    }
+    footer {
+      font-size: 13px;
+      color: #586371;
+      margin: 24px 0;
+    }
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      section,
+      form {
+        padding: 18px;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <div><i>↳</i> LeadFlow</div>
+      <small>AGENCY DEMO</small>
+    </nav>
+  </header>
+  <main>
+    <h1>Follow-up inbox</h1>
+    <p>
+      Capture each inquiry once. Review a draft after 48 hours without a reply.
+    </p>
+    <div class="grid">
+      <form>
+        <h2>New inquiry</h2>
+        <label
+          >First name<input
+            name="name"
+            placeholder="Alex"
+            maxlength="120"
+            required
+        /></label>
+        <label
+          >Email<input
+            name="email"
+            type="email"
+            placeholder="alex@example.com"
+            maxlength="120"
+            required
+        /></label>
+        <label
+          >Project<select name="service">
+            <option>Landing page</option>
+            <option>Website redesign</option>
+            <option>Online store</option>
+          </select></label
+        >
+        <button>Capture inquiry →</button><output></output>
+      </form>
+      <section>
+        <h2 id="count">Loading…</h2>
+        <div id="leads"></div>
+      </section>
+    </div>
+    <footer>
+      Local demo · Use fictional data only · Drafts are never sent · Refreshes
+      every minute
+    </footer>
+  </main>
+  <template
+    ><article>
+      <div class="row"><b></b><span></span></div>
+      <details></details>
+      <blockquote></blockquote>
+      <button>Mark as replied</button>
+    </article></template
+  >
+  <script>
+    const form = document.querySelector("form");
+    const output = document.querySelector("output");
+    const post = (path, data) =>
+      fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+    async function refresh() {
+      try {
+        const rows = await (await fetch("/leads")).json();
+        document.querySelector("#count").textContent =
+          rows.filter((r) => r.status === "Due").length +
+          " due for review · " +
+          rows.length +
+          " inquiries";
+        const list = document.querySelector("#leads");
+        list.replaceChildren();
+        const order = { Due: 0, Waiting: 1, Replied: 2 };
+        for (const row of rows.sort(
+          (a, b) => order[a.status] - order[b.status] || a.due - b.due,
+        )) {
+          const card = document
+            .querySelector("template")
+            .content.cloneNode(true);
+          card.querySelector("b").textContent = row.name + " / " + row.service;
+          const badge = card.querySelector("span");
+          badge.textContent = row.status;
+          badge.className = "tag " + row.status;
+          const detail = card.querySelector("details");
+          const summary = document.createElement("summary");
+          summary.textContent = row.email;
+          detail.append(
+            summary,
+            row.replied
+              ? "Follow-up closed"
+              : "Review at " + new Date(row.due * 1000).toLocaleString(),
+          );
+          const draft = card.querySelector("blockquote");
+          draft.hidden = !row.draft;
+          draft.textContent = row.draft;
+          const button = card.querySelector("button");
+          button.hidden = !!row.replied;
+          if (row.replied) button.remove();
+          button.onclick = async () => {
+            try {
+              if (!(await post("/leads/" + row.id + "/replied", {})).ok)
+                throw Error();
+              await refresh();
+            } catch {
+              output.textContent = "Update failed. Please retry.";
+            }
+          };
+          list.append(card);
+        }
+      } catch {
+        output.textContent = "Could not load inbox. Check the local server.";
+      }
+    }
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      try {
+        const response = await post(
+          "/leads",
+          Object.fromEntries(new FormData(form)),
+        );
+        output.textContent = response.ok
+          ? "Inquiry saved."
+          : response.status === 409
+            ? "Already captured. Original deadline kept."
+            : "Check your inputs.";
+        if (response.ok) form.reset();
+        await refresh();
+      } catch {
+        output.textContent = "Connection failed. Please retry.";
+      }
+    };
+    refresh();
+    setInterval(refresh, 60000);
+  </script>
+</html>
