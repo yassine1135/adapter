@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>BookingFlow | Studio calendar</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f6f6fa;
+      color: #212039;
+      margin: 0;
+      font: 15px/1.5 system-ui;
+    }
+    nav,
+    main {
+      max-width: 1110px;
+      width: 92%;
+      margin: auto;
+    }
+    nav,
+    .flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    nav {
+      height: 90px;
+    }
+    strong {
+      font-size: 22px;
+      letter-spacing: -1px;
+    }
+    strong i {
+      display: inline-block;
+      background: #603ce4;
+      color: white;
+      padding: 0 8px;
+      border-radius: 10px;
+      margin-right: 9px;
+    }
+    button,
+    input,
+    a {
+      font: inherit;
+      color: inherit;
+      border-radius: 11px;
+      padding: 12px;
+      border: 1px solid #dedeea;
+      background: white;
+      cursor: pointer;
+      font-weight: 550;
+    }
+    button:hover,
+    a:hover {
+      border-color: #6b47ef;
+      color: #5934e7;
+    }
+    button:disabled {
+      color: #a7a7b7;
+      cursor: default;
+      text-decoration: line-through;
+    }
+    button[aria-pressed="true"],
+    form button {
+      background: #603ce4;
+      color: white;
+      border-color: #603ce4;
+    }
+    nav button {
+      font-size: 14px;
+      padding: 9px 17px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 47px);
+      letter-spacing: -2px;
+      line-height: 1.2;
+      margin: 10px 0;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.55px;
+    }
+    p,
+    footer {
+      color: #66677d;
+    }
+    main {
+      padding-top: 22px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      margin-top: 30px;
+    }
+    section,
+    form,
+    article {
+      background: white;
+      padding: 30px;
+      border: 1px solid #e5e4ef;
+      border-radius: 22px;
+    }
+    aside {
+      background: #201949;
+      color: white;
+      border-radius: 22px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    aside svg {
+      position: absolute;
+      right: -30px;
+      top: -44px;
+      transform: rotate(26deg);
+    }
+    aside small {
+      color: #bdb1ff;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+    aside h2 {
+      font-size: 26px;
+      margin: 14px 0 6px;
+    }
+    aside div {
+      position: relative;
+    }
+    #dates,
+    #times {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 22px 0 30px;
+    }
+    #dates button {
+      padding: 14px 0;
+      font-size: 13px;
+    }
+    #dates b {
+      font-size: 22px;
+      display: block;
+      margin-top: 4px;
+    }
+    #times {
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 15px;
+    }
+    #times button {
+      padding: 14px 0;
+    }
+    #dates button[aria-pressed="true"] {
+      box-shadow: 0 5px 12px #603ce431;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #eeeef5;
+      margin: 30px 0;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    input {
+      display: block;
+      width: 100%;
+      margin: 7px 0 16px;
+      cursor: text;
+      font-weight: 400;
+    }
+    form {
+      margin-top: 14px;
+      padding: 24px;
+    }
+    form button {
+      width: 100%;
+    }
+    form button:hover {
+      background: #4626b9;
+      color: white;
+    }
+    #summary {
+      color: #603ce4;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    footer {
+      font-size: 13px;
+      padding: 23px 0;
+    }
+    output {
+      color: #943140;
+    }
+    article {
+      margin-top: 16px;
+      overflow-wrap: anywhere;
+    }
+    article p {
+      margin: 12px 0;
+    }
+    article button,
+    a {
+      display: inline-block;
+      font-size: 13px;
+      margin: 8px 6px 0 0;
+      text-decoration: none;
+    }
+    #agenda {
+      margin-top: 20px;
+    }
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      main {
+        max-width: 650px;
+      }
+    }
+    @media (max-width: 580px) {
+      section,
+      form,
+      article {
+        padding: 16px;
+      }
+      #dates,
+      #times {
+        gap: 4px;
+      }
+      #dates b {
+        font-size: 18px;
+      }
+      #dates button {
+        font-size: 11px;
+      }
+      nav button {
+        font-size: 12px;
+        padding: 8px;
+      }
+      strong {
+        font-size: 18px;
+      }
+      nav {
+        height: 64px;
+      }
+      h2 {
+        font-size: 17px;
+      }
+    }
+  </style>
+  <nav>
+    <strong><i>✓</i>BookingFlow</strong><button id="switch">My bookings</button>
+  </nav>
+  <main>
+    <div id="editor">
+      <h1>Schedule a call</h1>
+      <p>Choose a day and time for your discovery session.</p>
+      <div class="grid">
+        <section>
+          <div class="flex">
+            <h2 id="month"></h2>
+            <div>
+              <button aria-label="Previous dates" id="prev">←</button>
+              <button aria-label="Next dates" id="next">→</button>
+            </div>
+          </div>
+          <div id="dates"></div>
+          <hr />
+          <div class="flex">
+            <h2>Available times</h2>
+            <p id="qty"></p>
+          </div>
+          <div id="times"></div>
+          <p>◎ Casablanca time · Morocco</p>
+        </section>
+        <div>
+          <aside>
+            <svg
+              width="155"
+              height="220"
+              fill="none"
+              stroke="#917afb"
+              stroke-width="2"
+              aria-hidden="true"
+            ></svg>
+            <div>
+              <small>STUDIO SESSION</small>
+              <h2>Discovery call</h2>
+              60 minutes · Online
+            </div>
+          </aside>
+          <form>
+            <p id="summary"></p>
+            <label
+              >Your name<input
+                name="name"
+                required
+                maxlength="70"
+                placeholder="Alex Morgan"
+                autocomplete="name"
+                pattern=".*\S.*"
+            /></label>
+            <label
+              >Email address<input
+                name="email"
+                required
+                type="email"
+                maxlength="200"
+                placeholder="alex@example.com"
+            /></label>
+            <button>Confirm booking →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="manage" hidden>
+      <h1>My bookings</h1>
+      <p>Upcoming calls · Casablanca time</p>
+      <div id="agenda"></div>
+    </div>
+    <output role="status"></output>
+    <footer>
+      Local demo · Use sample data only. Confirmation and reminder drafts stay
+      on this device.
+    </footer>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    for (let i = 0; i < 15; i++)
+      document.querySelector("svg").innerHTML +=
+        '<ellipse cx="' + (50 + i * 5) + '" cy="110" rx="42" ry="82"/>';
+    let page = 0,
+      day,
+      slot,
+      days = [],
+      taken = new Set(),
+      managing = false;
+    const fmt = (t, options) =>
+      new Date(t).toLocaleString("en-GB", {
+        timeZone: "Africa/Casablanca",
+        ...options,
+      });
+    const time = (t) => fmt(t, { hour: "2-digit", minute: "2-digit" });
+    const full = (t) =>
+      fmt(t, { weekday: "short", day: "numeric", month: "short" }) +
+      " · " +
+      time(t);
+    const output = document.querySelector("output");
+    function choice(text, on, click) {
+      const b = document.createElement("button");
+      b.textContent = text;
+      b.setAttribute("aria-pressed", on);
+      b.onclick = click;
+      return b;
+    }
+    function render() {
+      const group = days.slice(page, page + 6);
+      $("prev").disabled = page === 0;
+      $("next").disabled = page + 6 >= days.length;
+      if (!group.includes(day))
+        day = group.find((d) => d.some((t) => !taken.has(t))) || group[0];
+      const months = [
+        ...new Set(group.map((d) => fmt(d[0], { month: "short", year: "numeric" }))),
+      ];
+      $("month").textContent =
+        months.join(" – ");
+      $("dates").replaceChildren(
+        ...group.map((d) => {
+          const b = choice(fmt(d[0], { weekday: "short" }), day === d, () => {
+            day = d;
+            render();
+          });
+          const n = document.createElement("b");
+          n.textContent = fmt(d[0], { day: "numeric" });
+          b.append(n);
+          return b;
+        }),
+      );
+      const free = day.filter((t) => !taken.has(t));
+      if (!free.includes(slot)) slot = free[0];
+      $("qty").textContent = free.length + " open";
+      $("times").replaceChildren(
+        ...day.map((t) => {
+          const b = choice(time(t), slot === t, () => {
+            slot = t;
+            render();
+          });
+          b.disabled = taken.has(t);
+          return b;
+        }),
+      );
+      $("summary").textContent = slot
+        ? full(slot)
+        : "No openings. Select another day.";
+      document.querySelector("form button").disabled = !slot;
+    }
+    $("next").onclick = () => {
+      page += 6;
+      render();
+    };
+    $("prev").onclick = () => {
+      page -= 6;
+      render();
+    };
+    function card(row) {
+      const a = document.createElement("article");
+      function line(tag, text) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        a.append(el);
+        return el;
+      }
+      line("h2", row.name + " · " + full(row.start));
+      line("p", row.email);
+      line("div", row.confirmation);
+      line(
+        "div",
+        row.reminder || "Reminder scheduled for " + full(row.start - 86400000),
+      );
+      const link = line("a", "Add to calendar (.ics)");
+      link.href = "/calendar/" + row.id + ".ics";
+      line("button", "Cancel booking").onclick = async () => {
+        if (
+          !confirm(
+            "Cancel this booking? Remove any imported event from your calendar separately.",
+          )
+        )
+          return;
+        const r = await fetch("/book/" + row.id, { method: "DELETE" });
+        output.textContent = r.ok
+          ? "Booking cancelled."
+          : "Booking no longer available.";
+        await refresh();
+      };
+      return a;
+    }
+    async function refresh() {
+      const data = await (await fetch("/schedule")).json();
+      const groups = new Map();
+      for (const t of data.slots) {
+        const key = fmt(t, { day: "numeric", month: "numeric" });
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(t);
+      }
+      days = [...groups.values()];
+      if (page >= days.length) page = 0;
+      day = days.find((d) => d.includes(slot));
+      taken = new Set(data.bookings.map((r) => r.start));
+      $("agenda").replaceChildren(...data.bookings.map(card));
+      if (!data.bookings.length)
+        $("agenda").textContent = "No upcoming bookings.";
+      render();
+    }
+    function show(value) {
+      managing = value;
+      $("editor").hidden = value;
+      $("manage").hidden = !value;
+      $("switch").textContent = value ? "New booking" : "My bookings";
+    }
+    $("switch").onclick = () => {
+      output.textContent = "";
+      show(!managing);
+      refresh();
+    };
+    document.querySelector("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const r = await fetch("/book", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(new FormData(form)),
+          start: slot,
+        }),
+      });
+      if (r.ok) {
+        form.reset();
+        show(true);
+        output.textContent = "Booking confirmed.";
+      } else
+        output.textContent =
+          r.status === 409
+            ? "That slot was just booked. Pick another."
+            : "Check your details and available times.";
+      await refresh();
+    };
+    window.onunhandledrejection = () => {
+      output.textContent = "Unable to connect. Check the server and reload.";
+    };
+    refresh();
+    setInterval(() => {
+      if (managing) refresh();
+    }, 60000);
+  </script>
+</html>
