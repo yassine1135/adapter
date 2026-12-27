@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StockAlert · Inventory automation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong
+          ><svg
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
+            fill="none"
+            stroke="#182f27"
+            stroke-width="2"
+          >
+            <rect width="34" height="34" rx="10" stroke="none" fill="#dcfa89" />
+            <path
+              d="M7 12L17 7L27 12L17 17Z M7 17L17 22L27 17 M7 22L17 27L27 22"
+            /></svg
+          >StockAlert</strong
+        >
+        <button id="activity">Activity log</button
+        ><button id="new">＋ Add product</button>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <small>ATLAS COFFEE / INVENTORY</small>
+          <h1>Stock overview</h1>
+        </div>
+        <button class="dark" id="export">↓ Export CSV</button>
+      </div>
+      <div id="metrics"></div>
+      <div class="layout">
+        <section>
+          <div class="toolbar">
+            <h2>Products</h2>
+            <input
+              id="search"
+              type="search"
+              aria-label="Search name or SKU"
+              placeholder="Search name or SKU"
+            /><select id="filter" aria-label="Stock filter">
+              <option>All stock</option>
+              <option>Low stock</option>
+              <option>Out of stock</option>
+              <option>In stock</option>
+            </select>
+          </div>
+          <div class="row captions">
+            <span>Product</span><span>On hand</span><span>Status</span
+            ><span>Adjust</span>
+          </div>
+          <div id="list"></div>
+        </section>
+        <aside>
+          <h2>Reorder queue</h2>
+          <p id="queue"></p>
+          <div id="orders"></div>
+          <p>
+            Drafts update with every stock change. Nothing is sent
+            automatically.
+          </p>
+        </aside>
+      </div>
+      <footer>Local demo · Changes are saved in this browser only.</footer>
+    </main>
+    <dialog>
+      <form>
+        <div class="top">
+          <h2 id="title"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p id="error" role="alert"></p>
+        <button class="dark" id="save">Save</button>
+      </form>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script src="inventory.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
