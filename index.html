@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReportAI · Weekly sales</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i>▂▅▇</i> ReportAI</strong
+        ><button id="template">Sample CSV ↓</button
+        ><button id="upload">↑ Import CSV</button
+        ><input type="file" id="file" hidden accept=".csv,text/csv" /><button
+          id="pdf"
+        >
+          Save PDF
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="flex">
+        <div>
+          <small id="source"></small>
+          <h1>Weekly sales</h1>
+        </div>
+        <label>Week ending <input type="date" id="end" /></label>
+      </div>
+      <div id="error" role="alert"></div>
+      <div id="metrics"></div>
+      <div class="grid">
+        <section>
+          <h2>Daily revenue · MAD</h2>
+          <p class="legend"><span>● Selected week</span>　● Previous week</p>
+          <div id="chart"></div>
+        </section>
+        <section>
+          <h2>Top products</h2>
+          <p>Ranked by revenue in MAD</p>
+          <div id="products"></div>
+        </section>
+      </div>
+      <section class="summary">
+        <div class="flex">
+          <h2>✦ Weekly brief</h2>
+          <button id="save">Download TXT ↓</button>
+        </div>
+        <div id="insights"></div>
+      </section>
+      <footer>
+        Local processing · Import date, product, quantity, unit_price in MAD.
+        Dates use YYYY-MM-DD. Download the sample for a template.
+      </footer>
+    </main>
+    <script src="engine.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f6fc;
+  color: #172945;
+  font: 15px/1.5 system-ui;
+}
+header {
+  background: #102347;
+  color: white;
+}
+nav,
+main {
+  width: min(1140px, 93%);
+  margin: auto;
+}
+nav,
+.flex,
+strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+nav {
+  height: 78px;
+}
+strong {
+  font-size: 23px;
+  letter-spacing: -1px;
+  margin-right: auto;
+}
+i {
+  font: 18px monospace;
+  color: #69e4cb;
+  letter-spacing: 2px;
+}
+button,
+input {
+  padding: 10px 15px;
+  font: 600 14px system-ui;
+  border: 1px solid #d3ddec;
+  background: white;
+  color: #182f52;
+  border-radius: 9px;
+  cursor: pointer;
+}
+button:hover {
+  box-shadow: 0 0 0 2px #6ca1ff;
+}
+#template {
+  color: white;
+  border-color: #556783;
+  background: transparent;
+}
+#pdf {
+  background: #70ecd2;
+  border: 0;
+}
+main {
+  padding: 32px 0;
+}
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.6px;
+}
+h1 {
+  font-size: 38px;
+  letter-spacing: -1.6px;
+}
+h2 {
+  font-size: 19px;
+}
+small,
+p,
+footer,
+label {
+  font-size: 13px;
+  color: #566985;
+}
+small {
+  font-weight: 650;
+}
+p {
+  margin: 6px 0 18px;
+}
+#metrics,
+.grid,
+#chart {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+}
+#metrics {
+  grid-template-columns: repeat(3, 1fr);
+}
+section,
+#metrics div {
+  background: white;
+  padding: 24px;
+  border: 1px solid #e0e7f3;
+  border-radius: 17px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#metrics div:first-child {
+  background: #254fe2;
+  color: white;
+}
+#metrics b {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 5px 0;
+}
+#metrics span {
+  font-size: 13px;
+}
+.grid {
+  grid-template-columns: 1.7fr 1fr;
+}
+.legend {
+  color: #7485af;
+}
+.legend span {
+  color: #254fe2;
+}
+#chart {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 0;
+}
+.day {
+  text-align: center;
+  font-size: 12px;
+  min-width: 0;
+  color: #526484;
+}
+.bars {
+  height: 175px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 4px;
+  border-bottom: 1px solid #e2e7f1;
+  background: repeating-linear-gradient(#eef2f9 0 1px, transparent 1px 25%);
+  margin: 7px 0;
+}
+.bars div {
+  width: 29%;
+  background: #c1cfed;
+  border-radius: 5px 5px 0 0;
+}
+.bars div:last-child {
+  background: #305af5;
+}
+#products .flex {
+  font-size: 14px;
+}
+.track {
+  background: #edf1fa;
+  height: 7px;
+  margin: 8px 0 17px;
+  border-radius: 6px;
+}
+.track div {
+  background: #1baf98;
+  height: 100%;
+  border-radius: 6px;
+}
+.summary {
+  background: #e2ecff;
+  border-color: #d4e0ff;
+}
+#insights {
+  margin-top: 10px;
+  line-height: 1.8;
+}
+footer {
+  margin-top: 20px;
+}
+#error:not(:empty) {
+  padding: 13px;
+  background: #ffeddb;
+  color: #9c3905;
+  border-radius: 9px;
+}
+@media screen and (max-width: 850px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  #metrics b {
+    font-size: 22px;
+  }
+  #metrics div {
+    padding: 14px;
+  }
+}
+@media screen and (max-width: 640px) {
+  nav {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 6px;
+  }
+  strong {
+    width: 100%;
+    justify-content: start;
+  }
+  button,
+  input {
+    padding: 8px;
+    font-size: 12px;
+  }
+  main > .flex {
+    display: block;
+  }
+  h1 {
+    font-size: 31px;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #metrics div:first-child {
+    grid-column: 1/-1;
+  }
+  #metrics b {
+    font-size: 20px;
+  }
+  section {
+    padding: 14px;
+  }
+  .day {
+    font-size: 10px;
+  }
+  #chart {
+    gap: 2px;
+  }
+  #metrics span {
+    font-size: 11px;
+  }
+}
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  body {
+    print-color-adjust: exact;
+    background: white;
+    font-size: 12px;
+  }
+  button,
+  label,
+  footer,
+  #error {
+    display: none;
+  }
+  main,
+  nav {
+    width: 100%;
+  }
+  main {
+    padding: 15px 0;
+  }
+  section,
+  #metrics div {
+    padding: 14px;
+  }
+  #metrics b {
+    font-size: 22px;
+  }
+  .grid {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  #chart {
+    gap: 1px;
+  }
+  .day {
+    font-size: 10px;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
