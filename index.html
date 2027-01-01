@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+  />
+  <title>MailMind · Email triage</title>
+  <style>
+    /*css*/
+  </style>
+  <header>
+    <nav>
+      <strong><i>✉</i> MailMind</strong><small>● Local workspace</small
+      ><button id="import">＋ Import .eml</button
+      ><input hidden type="file" accept=".eml" multiple id="files" />
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Priority inbox</h1>
+      <input
+        id="search"
+        type="search"
+        placeholder="Search mail…"
+        aria-label="Search mail"
+      />
+    </div>
+    <output id="info" role="status"></output>
+    <div class="grid">
+      <aside>
+        <h3>INBOX</h3>
+        <div id="filters"></div>
+        <h3>TOPICS</h3>
+        <div id="topics"></div>
+      </aside>
+      <section id="list"></section>
+      <article id="reader">
+        <div class="heading">
+          <span id="tag"></span><button id="done"></button>
+        </div>
+        <h2 id="subject"></h2>
+        <b id="sender"></b><small id="address"></small>
+        <p id="body" dir="auto"></p>
+        <div class="rule">
+          <b>Why this label?</b>
+          <div id="rule"></div>
+        </div>
+        <div class="heading">
+          <b>Reply draft</b
+          ><select id="lang" aria-label="Draft language">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        <textarea
+          id="draft"
+          rows="7"
+          aria-label="Reply draft"
+          placeholder="No template selected. Write a reply if needed."
+        ></textarea>
+        <div class="heading">
+          <button id="copy">Copy draft</button
+          ><button class="primary" id="download">Download TXT ↓</button>
+        </div>
+      </article>
+    </div>
+    <footer>
+      Offline demo · No messages sent. Imports and edits clear on reload. Plain
+      text only, up to 2 MB per file.
+    </footer>
+  </main>
+  <script>
+    /*app*/
+  </script>
+</html>

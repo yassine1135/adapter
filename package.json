@@ -1,0 +1,26 @@
+{
+  "name": "mailmind",
+  "version": "1.0.0",
+  "description": "Local email triage and review drafts",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yassine1135/adapter.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/yassine1135/adapter/issues"
+  },
+  "homepage": "https://github.com/yassine1135/adapter#readme",
+  "dependencies": {
+    "postal-mime": "^4.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
