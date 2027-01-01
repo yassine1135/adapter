@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocuMind AI • PDF workspace</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#21233d;font:15px Arial,sans-serif}header,main,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:78px;padding:0 6%;background:white;border-bottom:1px solid #e6e6ef}strong{font-size:22px;letter-spacing:-1px}strong b{color:#6854db}.icon{display:grid;place-items:center;background:#6552db;color:white;border-radius:11px;width:38px;height:38px;font-size:23px}.local{color:#17765c;background:#ebfaf4;padding:8px 13px;border-radius:30px;font-size:13px}main{max-width:1180px;margin:52px auto;padding:0 24px;align-items:flex-start;gap:48px}aside,article,form{background:white;border:1px solid #e1e3ee;border-radius:18px;padding:24px;box-shadow:0 5px 18px #27204e05}aside{width:294px;flex-shrink:0}section{flex:1;min-width:0}small{font-size:11px;letter-spacing:1.6px;color:#696d86;font-weight:bold}h1{font-size:38px;letter-spacing:-1.6px;margin:12px 0}p{line-height:1.6;color:#686d85;margin:8px 0 23px}button,input{font:inherit}button{border:none;background:#624cda;color:white;padding:14px 21px;border-radius:11px;cursor:pointer;font-weight:bold}button:hover{filter:brightness(.93)}button:disabled{opacity:.6}form{padding:10px;display:flex;gap:6px;border-color:#bdb5f8;box-shadow:0 4px 16px #654de810}input{flex:1;min-width:0;border:none;padding:10px;background:none}input:focus{outline-color:#9785ff}article{margin:26px 0;padding:28px}h2{font-size:17px;margin:0}.tag{color:#6048cf;font-weight:bold;font-size:14px}blockquote{margin:20px 0 24px;font:24px/1.46 Georgia;color:#272447;overflow-wrap:anywhere}.source{background:#f5f4fe;border-radius:12px;padding:18px}.source p{color:#504e6a;margin:12px 0 0;overflow-wrap:anywhere}a{color:#5943c4;text-decoration:none;font-weight:bold;font-size:14px}a:hover{text-decoration:underline}.cover{height:175px;background:linear-gradient(125deg,#dfdbff,#f1f0ff);margin:20px 0;display:grid;place-items:center;overflow:hidden;border-radius:12px}.paper{background:linear-gradient(#18304b 39%,white 39%);width:115px;height:148px;transform:rotate(-7deg);box-shadow:4px 6px 13px #35305638;color:white;padding:13px;font:bold 11px Arial}.paper i{display:block;height:4px;background:#d7dce6;margin:8px 0}.paper i:first-of-type{margin-top:35px;background:#5fc5aa;width:55%}#filename{overflow-wrap:anywhere;display:block;margin:10px 0}aside button{width:100%;font-size:14px;background:white;border:1px solid #dddfea;color:#393954;margin:16px 0 0}hr{border:none;border-top:1px solid #eeeef3;margin:22px 0}.hint{font-size:13px;margin:10px 0}.examples{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.examples button,#reset{color:#54536c;font-size:13px;background:white;border:1px solid #e1e1ec;padding:10px 13px;font-weight:normal}summary{cursor:pointer;color:#666980;font-size:14px;margin-top:18px}#status{margin:15px 0;color:#61559c}footer{color:#70768d;font-size:13px;line-height:1.6} [hidden]{display:none}
+@media(max-width:760px){main{flex-direction:column;margin:20px auto;gap:26px;padding:0 16px}section,aside{width:100%}.cover,aside hr,aside .hint,aside small{display:none}aside{padding:14px}aside button{margin:6px 0}h1{font-size:30px}strong{font-size:19px}article{padding:17px}blockquote{font-size:20px}header{padding:0 4%}.row{gap:8px}.local{font-size:11px}form button{padding:12px}}
+</style>
+<header><div class="row"><span class="icon">❖</span><strong>DocuMind <b>AI</b></strong></div><span class="local">● &nbsp; Local inference</span></header>
+<main>
+<aside><small>ACTIVE DOCUMENT</small><div class="cover"><div class="paper">PDF<br>Document<i></i><i></i><i></i><i></i><i></i></div></div>
+<b id="filename">Atlas-handbook.pdf</b><a id="open" href="/sample.pdf" target="_blank" rel="noopener">View PDF</a>
+<input type="file" accept="application/pdf" id="file" hidden><button id="pick">↑ &nbsp; Choose another PDF</button><button id="reset" hidden>Restore sample</button>
+<hr><small>DOCUMENT LIMITS</small><p class="hint">Up to 5 MB and 40 pages.<br>Use PDFs with selectable text.</p></aside>
+<section><small>PDF WORKSPACE</small><h1>Ask your document</h1><p>Search in your language. Read the original words and check the page.</p>
+<form><input id="question" aria-label="Question" dir="auto" placeholder="What would you like to know?" required minlength="3" maxlength="300"><button id="ask">Ask</button></form>
+<div role="status" id="status"></div>
+<article hidden id="result"><div class="row"><h2>✦ &nbsp; Best match</h2><span class="tag" id="mode"></span></div>
+<blockquote dir="auto" id="answer"></blockquote>
+<div class="source"><div class="row"><small>PDF EXCERPT</small><a id="page" target="_blank" rel="noopener"></a></div><p dir="auto" id="source"></p></div>
+<details id="more"><summary>Related passages</summary><div id="others"></div></details></article>
+<div id="sample"><small>TRY THE SAMPLE</small><div class="examples"><button>What is the hotel budget per night?</button><button>Combien de jours de congé annuel sont accordés ?</button><button dir="rtl">كم يوما يمكن العمل من المنزل؟</button></div></div>
+<footer>MiniLM searches the PDF on this server. Matches can be incomplete or unrelated. Verify the source before relying on it.</footer>
+</section></main>
+<script>
+const $=id=>document.getElementById(id)
+let pdf=null,url='/sample.pdf'
+function change(f){
+ if(pdf)URL.revokeObjectURL(url)
+ pdf=f
+ url=f?URL.createObjectURL(f):'/sample.pdf'
+ $('open').href=url
+ $('filename').textContent=f?f.name:'Atlas-handbook.pdf'
+ $('sample').hidden=!!f
+ $('reset').hidden=!f
+ $('result').hidden=true
+ $('question').value=''
+ $('status').textContent=''
+}
+$('pick').onclick=()=>$('file').click()
+$('file').onchange=e=>{const f=e.target.files[0];if(f)change(f);e.target.value=''}
+$('reset').onclick=()=>change(null)
+const form=document.querySelector('form')
+document.querySelectorAll('.examples button').forEach(b=>b.onclick=()=>{
+ $('question').value=b.textContent
+ form.requestSubmit()
+})
+$('question').oninput=()=>{
+ $('result').hidden=true
+ $('status').textContent=''
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const busy=v=>document.querySelectorAll('button,#question').forEach(b=>b.disabled=v)
+ busy(true)
+ $('status').textContent='Searching passages locally…'
+ $('result').hidden=true
+ try{
+ const body=new FormData()
+ body.append('question',$('question').value)
+ if(pdf?.size>5000000)throw Error('Choose a PDF under 5 MB.')
+ body.append('document',pdf||await (await fetch(url)).blob(),'document.pdf')
+ const r=await fetch('/ask',{method:'POST',body})
+ const d=await r.json()
+ if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'Check your question and PDF.')
+ if(!d.answer){$('status').textContent='No close match found. Try a different question.';return}
+ $('status').textContent=''
+ $('answer').textContent=d.answer
+ $('source').textContent=d.source
+ $("source").hidden=d.answer===d.source
+ $('mode').textContent=d.qwen?'MiniLM + Qwen':'MiniLM'
+ $('page').href=url+'#page='+d.page
+ $('page').textContent='Page '+d.page+''
+ $('more').hidden=!d.related.length
+ $('more').open=false
+ $('others').replaceChildren()
+ for(const item of d.related){
+ const p=document.createElement('p')
+ p.textContent='Page '+item.page+' · '+item.source
+ $('others').append(p)
+ }
+ $('result').hidden=false
+ }catch(err){$('status').textContent=err.message}finally{busy(false)}
+}
+</script></html>
